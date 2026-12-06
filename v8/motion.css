@@ -1,0 +1,135 @@
+/* Scene, counsel and card transitions share one motion preference. */
+.hand-keyboard-hint { margin: 8px 0 0; color: #c7ac99; font: 12px/1.4 system-ui,sans-serif; }
+.story .story-hand .painted-card { position: relative; animation: none; }
+.story .story-hand .painted-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at var(--light-x,50%) var(--light-y,50%), #ffe3a92d, transparent 60%);
+  opacity: 0;
+}
+.story .story-hand .card-recommended {
+  outline: 2px solid #edbd7a;
+  outline-offset: 3px;
+  box-shadow: 0 0 10px #d8964a36;
+}
+.story .story-hand[data-choosing] .painted-card:not(.card-chosen) { opacity: .64; }
+.story .story-hand[data-choosing] .card-chosen { z-index: 2; opacity: 1; }
+.turn-card .turn-front { pointer-events: none; }
+.turn-front, .turn-back, .cinematic > img { animation: none; }
+.turn-card .turn-back { transform: none; }
+
+.atlas-compass {
+  position: absolute;
+  right: 4.7%;
+  bottom: 8%;
+  display: grid;
+  place-items: start center;
+  width: clamp(28px,4vw,58px);
+  aspect-ratio: 1;
+  padding-top: 1px;
+  border-radius: 50%;
+  border: 1px solid #6540318c;
+  outline: 1px solid #80634d65;
+  outline-offset: 2px;
+  color: #503527;
+  background: #e6d2a7de;
+  font: bold clamp(9px,1.25vw,16px)/1 Georgia,serif;
+}
+.atlas-compass::after {
+  content: "";
+  position: absolute;
+  inset: 28% 23% 11%;
+  background: linear-gradient(90deg,#623d2e 50%,#a47a59 50%);
+  clip-path: polygon(50% 0, 59% 40%,100% 50%,60% 59%,50% 100%,41% 59%,0 50%,41% 40%);
+}
+.field-atlas[data-arrived] .atlas-stop.next { outline: 1px solid #f6dfb5; outline-offset: 3px; }
+
+.council-surface { background: radial-gradient(at 89% 80%, #392316, #211a1d 62%); }
+.council-surface::before { background: linear-gradient(90deg,#2a1916ee,#261d20b0 66%,#180f13bb); }
+@media(max-width: 640px) {
+  .hand-keyboard-hint { display: none; }
+  .atlas-compass { right: 7%; bottom: 7%; }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  body:not([data-motion="off"]) #ambient::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    opacity: .3;
+    background: radial-gradient(circle at 6% 80%, #d0844d24, transparent 20%),
+      radial-gradient(circle at 95% 38%, #b6badc18, transparent 33%);
+    animation: cold-light 7s ease-in-out alternate infinite;
+  }
+  .fresh-stage > .hero, .fresh-stage > .travel-heading,
+  .fresh-stage > .field-guide, .fresh-stage > .epilogue-plate {
+    animation: stage-in .38s cubic-bezier(.2,.7,.3,1) both;
+  }
+  .fresh-stage .cinematic > img, .fresh-stage .book-cover > img {
+    animation: painting-settle 7s ease-out both;
+  }
+  .fresh-stage .film-caption, .fresh-stage .cover-copy {
+    animation: stage-in .55s .06s cubic-bezier(.2,.7,.3,1) both;
+  }
+  .fresh-stage .story-hand .painted-card {
+    animation: deal-in .37s var(--deal-delay,0ms) cubic-bezier(.21,.69,.36,1) both;
+  }
+  .fresh-stage .story-hand .painted-card:nth-child(2) { --deal-delay: 48ms; }
+  .fresh-stage .story-hand .painted-card:nth-child(3) { --deal-delay: 96ms; }
+  .fresh-stage .story-hand .painted-card:nth-child(4) { --deal-delay: 144ms; }
+  .fresh-stage .story-hand .painted-card:nth-child(5) { --deal-delay: 192ms; }
+  .story .story-hand .painted-card::after,
+  .story .story-hand .painted-card > img { transition: opacity .22s ease, transform .26s ease; }
+  .story .story-hand .painted-card:hover:not(:disabled)::after { opacity: .64; }
+  .story .story-hand .painted-card:hover:not(:disabled) > img {
+    transform: translate(var(--art-x,0),var(--art-y,0)) scale(1.035);
+  }
+  .story .story-hand .card-recommended { animation: card-beacon .62s ease-out; }
+  .story .story-hand[data-choosing] .painted-card { transition: opacity .24s, box-shadow .24s; }
+  .fresh-stage .turn-front { animation: turn-out .66s cubic-bezier(.3,.5,.45,1) both; }
+  .fresh-stage .turn-back { animation: turn-in .66s cubic-bezier(.25,.65,.4,1) both; }
+  .fresh-stage .turn-back .outcome-note { animation: stage-in .31s var(--receipt-delay,.54s) both; }
+  .fresh-stage .turn-back .outcome-note:nth-child(even) { --receipt-delay: .64s; }
+  .fresh-stage .turn-back .outcome-items { animation: stage-in .34s .58s both; }
+  .fresh-stage[data-chapter="2"] > .scene-location { animation: stage-in .38s ease-out both; }
+  .fresh-stage:is([data-chapter="3"],[data-chapter="4"],[data-chapter="5"]) > .scene-location { animation: stage-in .38s ease-out both; }
+  .fresh-stage .epilogue-art { animation: stage-in .52s cubic-bezier(.2,.7,.3,1) both; }
+  .fresh-stage .epilogue-copy { animation: stage-in .46s .13s ease-out both; }
+  .resource-up .resource-meter i, .resource-down .resource-meter i {
+    animation: level-change .47s cubic-bezier(.18,.67,.34,1) both;
+  }
+  .field-atlas[data-arrived] .atlas-stop.next { animation: arrive-ring .55s ease-out; }
+  body:not([data-motion="off"]) .atlas-stop.atlas-inspected { animation: map-ink .35s ease-out; }
+  dialog[open] { animation: open-ledger .2s ease-out both; }
+  @keyframes cold-light { from { opacity: .32; } to { opacity: .68; } }
+  @keyframes stage-in { from { opacity: .52; translate: 0 9px; } to { opacity: 1; translate: 0; } }
+  @keyframes painting-settle { from { transform: scale(1.038); opacity: .76; } 14% { opacity: 1; } to { transform: scale(1); opacity: 1; } }
+  @keyframes deal-in { from { opacity: .48; translate: 0 9px; scale: .99; } to { opacity: 1; translate: 0; scale: 1; } }
+  @keyframes turn-out {
+    0% { visibility: visible; transform: rotateY(0) rotateZ(-1deg) scale(.98); }
+    54% { visibility: visible; transform: rotateY(92deg) rotateZ(-1deg) scale(.99); }
+    100% { visibility: hidden; transform: rotateY(180deg); }
+  }
+  @keyframes turn-in {
+    0%,19% { transform: rotateY(-174deg) scale(.99); }
+    58% { transform: rotateY(-57deg) scale(1.01); }
+    100% { transform: rotateY(0) scale(1); }
+  }
+  @keyframes level-change { from { width: var(--previous-level); } }
+  @keyframes arrive-ring { from { outline-offset: 10px; } to { outline-offset: 3px; } }
+  @keyframes card-beacon { from { outline-offset: 8px; } to { outline-offset: 3px; } }
+  @keyframes open-ledger { from { opacity: .7; translate: 0 6px; } to { opacity: 1; translate: 0; } }
+}
+@keyframes map-ink{
+  from{outline-color:#7f382900;outline-offset:7px}
+  to{outline-color:#7f3829;outline-offset:2px}
+}
+body[data-motion="off"] *, body[data-motion="off"] *::before, body[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}

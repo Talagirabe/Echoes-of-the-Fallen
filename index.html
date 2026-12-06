@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#181a20">
+<title>Эхо павших: Государев приказ</title>
+<link rel="icon" type="image/png" href="./assets/v8/regimental-crest.png">
+<link rel="stylesheet" href="./v8/story.css">
+<link rel="stylesheet" href="./v8/chapter.css">
+<link rel="stylesheet" href="./v8/interface.css">
+<link rel="stylesheet" href="./v8/casebook.css">
+<link rel="stylesheet" href="./v8/motion.css">
+<link rel="stylesheet" href="./v8/identity.css">
+</head>
+<body>
+<div id="ambient" aria-hidden="true"></div>
+<header class="mast">
+<div class="mark"><img class="brand-seal" src="./assets/v8/regimental-crest.png" alt="" width="44" height="44"><span class="mast-wordmark" aria-label="Эхо павших: Государев приказ"><span>Эхо <strong>павших</strong></span><small>Государев приказ</small></span></div>
+<div class="tools">
+<button id="journal"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h5l2 2 2-2h5v11h-5l-2 2-2-2H3zM10 6v11M5 8h3M12 8h3M5 11h3M12 11h3"/></svg>Дневник</button>
+<button id="saves"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h10l2 2v12H4zM7 3v5h6V3M7 14h6M7 11h6"/></svg>Сохранения</button>
+<button id="settings"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h4l4-4v12l-4-4H3zM14 7q4 3 0 6M16 4q6 6 0 12"/></svg>Пауза и звук</button>
+</div>
+</header>
+<main>
+<div class="hud">
+<div class="hud-heading"><div class="chapter-location"><span class="kicker" id="chapter-name">Глава I · Нарва</span><strong id="place"></strong></div>
+<button id="bag" class="bag-toggle"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6V4h6v2M3 6h14v10H3zM3 9l7 3 7-3M9 11h2v2H9z"/></svg><span>Сумка</span><strong id="bag-count"></strong></button>
+<button id="casebook" class="bag-toggle" hidden>Дело о приказах</button>
+</div>
+<div class="figures" id="resources"></div>
+</div>
+<div id="faction-feedback" class="faction-feedback" role="status" aria-label="Изменение поддержки фракций" hidden></div>
+<p role="status" class="notice" id="notice" hidden></p>
+<section id="page" aria-label="История полка"></section>
+<noscript>Для игры включите JavaScript и откройте страницу заново.</noscript>
+</main>
+<dialog id="overlay" aria-labelledby="dialog-title"></dialog>
+<script type="module" src="./v8/app.js"></script>
+</body>
+</html>

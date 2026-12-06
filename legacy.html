@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#202820">
+  <title>Эхо павших: Государев приказ</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/src/":"https://cdn.jsdelivr.net/npm/three@0.180.0/src/"}}
+  </script>
+  <script type="module" src="./game.js"></script>
+</head>
+<body data-phase="MENU">
+  <header class="masthead">
+    <div class="brand"><span class="seal" aria-hidden="true">✥</span><div><strong>Эхо павших</strong><small>Государев приказ</small></div></div>
+    <div id="resources" class="resources" aria-label="Ресурсы полка" hidden></div>
+    <button type="button" class="quiet" id="help">Справка <kbd>H</kbd></button>
+  </header>
+  <main class="layout">
+    <aside id="regiment" class="side regiment" hidden></aside>
+    <section class="field" aria-label="Изометрическая карта Нарвы">
+      <div id="map" class="map" hidden></div>
+      <div id="atlas" class="atlas" hidden></div>
+      <div id="atlas-tools" class="atlas-tools" hidden></div>
+      <div id="map-error" class="map-error" hidden></div>
+      <div class="field-heading"><span>Нарва</span><span>1700</span></div>
+      <div id="battle-tools" class="battle-tools" hidden></div>
+      <div id="encounter-status" class="encounter-status" role="status" hidden></div>
+      <section id="panel" class="panel" aria-labelledby="screen-title"></section>
+    </section>
+    <aside id="objectives" class="side objectives" hidden></aside>
+  </main>
+  <footer class="footer"><span>Северная война · учебный проект</span><span>Версия 0.1.3</span></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <noscript>Для запуска игры нужен JavaScript.</noscript>
+</body>
+</html>
